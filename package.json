@@ -1,0 +1,31 @@
+{
+  "name": "spa-baseplate",
+  "version": "1.0.0",
+  "description": "Production-ready SPA with Node.js/Express backend and Vite + Vanilla JS frontend",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "node --watch server/server.js",
+    "dev:client": "cd client && npm run dev",
+    "build": "npm run build:client && npm run build:server",
+    "build:client": "cd client && npm run build",
+    "build:server": "echo 'Server uses ES modules, no build needed'",
+    "start": "NODE_ENV=production node server/server.js",
+    "lint": "eslint . --ext .js",
+    "lint:fix": "eslint . --ext .js --fix",
+    "format": "prettier --write \"**/*.{js,json,md}\"",
+    "preview": "npm run build && npm start"
+  },
+  "keywords": ["spa", "express", "vite", "pwa"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "concurrently": "^9.0.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
